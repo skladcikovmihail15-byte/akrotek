@@ -14,7 +14,8 @@ const withBase = (p: string) => (p.startsWith('/') ? `${BASE}${p.slice(1)}` : p)
 const RAW_MEDIA = {
   logo: {
     id: 'logo',
-    url: '/logo-akrotek.png',
+    url: '/logo-akrotek.svg',
+    fallbackUrl: '/logo-akrotek.png',
     caption: 'ООО «СМК «АКРОТЕК»',
     alt: 'Фирменный логотип ООО «СМК «АКРОТЕК»',
   },

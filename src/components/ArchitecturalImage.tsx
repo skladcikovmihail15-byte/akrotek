@@ -95,6 +95,8 @@ export function BrandLogo({ src = MEDIA.logo.url, alt = MEDIA.logo.alt, size = '
         <img
           src={src}
           alt={alt}
+          width={1063}
+          height={230}
           onError={() => setFailed(true)}
           className={`w-auto object-contain select-none ${heightClass}`}
         />
