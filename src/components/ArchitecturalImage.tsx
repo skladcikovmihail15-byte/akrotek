@@ -87,7 +87,7 @@ interface BrandLogoProps {
 
 export function BrandLogo({ src = MEDIA.logo.url, alt = MEDIA.logo.alt, size = 'md' }: BrandLogoProps) {
   const [failed, setFailed] = useState(false);
-  const heightClass = size === 'lg' ? 'h-9 sm:h-11' : size === 'sm' ? 'h-6 sm:h-7' : 'h-7 sm:h-8';
+  const heightClass = size === 'lg' ? 'h-11 sm:h-12' : size === 'sm' ? 'h-7 sm:h-8' : 'h-9 sm:h-11';
 
   if (!failed) {
     return (
