@@ -70,6 +70,9 @@ export function HomePage() {
         {!heroBgFailed && (
           <motion.img
             style={{ y: heroBgY }}
+            initial={{ scale: 1.07, opacity: 0.45 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.15, ease: EASE_PREMIUM }}
             src={heroBgSrc}
             alt=""
             aria-hidden="true"
@@ -92,29 +95,54 @@ export function HomePage() {
         <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="lg:col-span-7">
-              <div className="akrotek-glass-hero rounded-[32px] p-7 sm:p-11 lg:p-12">
-                <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#6CECEC]">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.48, ease: EASE_PREMIUM }}
+                className="akrotek-glass-hero rounded-[32px] p-7 sm:p-11 lg:p-12"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.08, ease: EASE_PREMIUM }}
+                  className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#6CECEC]"
+                >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#2AA3A3]" aria-hidden="true" />
                   <span>Допуск {COMPANY.sroNumber} · УрФО и вся Россия</span>
-                </div>
+                </motion.div>
 
-                <h1 className="mt-5 text-3xl sm:text-5xl xl:text-[52px] font-light leading-[1.12] tracking-[-0.03em] text-white">
+                <motion.h1
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.15, ease: EASE_PREMIUM }}
+                  className="mt-5 text-3xl sm:text-5xl xl:text-[52px] font-light leading-[1.12] tracking-[-0.03em] text-white"
+                >
                   Строительно-монтажные и высотные работы{' '}
                   <span className="font-normal text-[#6CECEC]">любой сложности</span>
-                </h1>
+                </motion.h1>
 
                 <motion.div
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.45, ease: EASE_PREMIUM }}
+                  transition={{ duration: 0.55, delay: 0.24, ease: EASE_PREMIUM }}
                   className="akrotek-heading-line mt-6 w-48 origin-left"
                 />
 
-                <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#D8E5EA]">
+                <motion.p
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3, ease: EASE_PREMIUM }}
+                  className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#D8E5EA]"
+                >
                   Реализуем сложные и нестандартные проекты на действующих заводах, аренах, мостах и высотных зданиях без громоздкой подъёмной техники, с соблюдением сроков и стандартов безопасности.
-                </p>
+                </motion.p>
 
-                <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.38, ease: EASE_PREMIUM }}
+                  className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
+                >
                   <button
                     type="button"
                     onClick={() => openCallbackModal('Расчёт стоимости работ с главного экрана')}
@@ -132,37 +160,57 @@ export function HomePage() {
                   >
                     Смотреть проекты
                   </Link>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="akrotek-glass-hero rounded-[28px] p-5 sm:p-6">
-                <div className="flex items-center justify-between px-2 pb-3 border-b border-white/10">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.48, delay: 0.14, ease: EASE_PREMIUM }}
+                className="akrotek-glass-hero rounded-[28px] p-5 sm:p-6"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.42, delay: 0.2, ease: EASE_PREMIUM }}
+                  className="flex items-center justify-between px-2 pb-3 border-b border-white/10"
+                >
                   <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#98AEB9]">
                     Направления работ
                   </span>
                   <span className="text-xs font-medium text-[#6CECEC]">8 профилей</span>
-                </div>
+                </motion.div>
 
                 <div className="mt-2 divide-y divide-white/8">
-                  {SERVICES.map((service) => (
-                    <Link
+                  {SERVICES.map((service, idx) => (
+                    <motion.div
                       key={service.slug}
-                      to={`/services#${service.slug}`}
-                      className="group flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-300 hover:bg-white/6"
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.42,
+                        delay: 0.24 + idx * 0.045,
+                        ease: EASE_PREMIUM,
+                      }}
                     >
-                      <span className="flex items-center gap-3.5 text-sm sm:text-[15px] font-medium text-white/90 transition-colors duration-300 group-hover:text-white">
-                        <span className="text-xs font-medium text-[#6CECEC] tabular-nums">
-                          {service.index}
+                      <Link
+                        to={`/services#${service.slug}`}
+                        className="group flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 transition-colors duration-300 hover:bg-white/6"
+                      >
+                        <span className="flex items-center gap-3.5 text-sm sm:text-[15px] font-medium text-white/90 transition-colors duration-300 group-hover:text-white">
+                          <span className="text-xs font-medium text-[#6CECEC] tabular-nums">
+                            {service.index}
+                          </span>
+                          <span>{service.title}</span>
                         </span>
-                        <span>{service.title}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-[#98AEB9] transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:text-white" />
-                    </Link>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[#98AEB9] transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:text-white" />
+                      </Link>
+                    </motion.div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
