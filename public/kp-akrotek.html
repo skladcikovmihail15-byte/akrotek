@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Коммерческое предложение | ООО «СМК «АКРОТЕК»</title>
+    <link rel="icon" type="image/png" href="./logo-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-deep: #141d21;
+        --bg-main: #192328;
+        --bg-slate: #223036;
+        --bg-card: #1f2d33;
+        --teal: #018d8d;
+        --teal-mid: #2aa3a3;
+        --cyan: #6cecec;
+        --text: #ffffff;
+        --text-soft: #d8e5ea;
+        --text-muted: #98aeb9;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+        background: #0e1518;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Верхняя панель действий (скрывается при печати в PDF) */
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 24px;
+        background: rgba(20, 29, 33, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      .toolbar-left strong {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: background 0.2s, border-color 0.2s, color 0.2s;
+      }
+
+      .btn-primary {
+        background: var(--cyan);
+        color: #0b1417;
+      }
+
+      .btn-primary:hover {
+        background: #ffffff;
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        border: 1px solid var(--border);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--teal-mid);
+      }
+
+      /* Контейнер слайдов */
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        padding: 28px 16px 60px;
+      }
+
+      /* Лист A4 Landscape (297 x 210 мм -> 1122 x 794 px @ 96dpi) */
+      .slide {
+        position: relative;
+        width: 1122px;
+        height: 794px;
+        background: var(--bg-main);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 46px 56px 38px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .slide--slate {
+        background: var(--bg-slate);
+      }
+
+      .slide--cover {
+        padding: 52px 58px 42px;
+        background: var(--bg-deep);
+      }
+
+      .cover-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.32;
+      }
+
+      .cover-veil {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(125deg, rgba(16, 24, 28, 0.92) 0%, rgba(25, 35, 40, 0.78) 58%, rgba(20, 29, 33, 0.94) 100%);
+      }
+
+      .slide-inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+      }
+
+      /* Шапка и подвал слайда */
+      .slide-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .slide-logo {
+        height: 30px;
+        width: auto;
+        display: block;
+      }
+
+      .slide-tag {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+
+      .slide-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .slide-foot strong {
+        color: var(--text-soft);
+        font-weight: 500;
+      }
+
+      /* Типографика */
+      h1 {
+        font-size: 48px;
+        font-weight: 300;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        color: #fff;
+      }
+
+      h1 span {
+        color: var(--cyan);
+        font-weight: 400;
+      }
+
+      h2 {
+        font-size: 34px;
+        font-weight: 300;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+
+      h3 {
+        font-size: 19px;
+        font-weight: 500;
+        color: #fff;
+      }
+
+      .accent-line {
+        width: 140px;
+        height: 2px;
+        margin-top: 14px;
+        background: linear-gradient(90deg, var(--cyan) 0%, rgba(255, 255, 255, 0.15) 100%);
+      }
+
+      .lead {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-soft);
+      }
+
+      .muted {
+        color: var(--text-muted);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(1, 141, 141, 0.2);
+        border: 1px solid rgba(108, 236, 236, 0.3);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--cyan);
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--cyan);
+      }
+
+      /* Сетки */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .grid-12 {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .col-5 { grid-column: span 5; }
+      .col-6 { grid-column: span 6; }
+      .col-7 { grid-column: span 7; }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      /* Карточки */
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px 24px;
+      }
+
+      .card-dark {
+        background: rgba(20, 29, 33, 0.82);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px 24px;
+      }
+
+      .stat-value {
+        font-size: 32px;
+        font-weight: 300;
+        color: var(--cyan);
+        line-height: 1.1;
+      }
+
+      .stat-label {
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .stat-desc {
+        margin-top: 5px;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--text-muted);
+      }
+
+      /* Фото */
+      .photo-box {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #121a1e;
+      }
+
+      .photo-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-badge {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(20, 29, 33, 0.88);
+        border: 1px solid rgba(108, 236, 236, 0.3);
+        font-size: 11px;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      /* Списки */
+      .list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--text-soft);
+      }
+
+      .list li::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        margin-top: 7px;
+        border-radius: 999px;
+        background: var(--teal-mid);
+        flex-shrink: 0;
+      }
+
+      .metrics-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .metric-chip {
+        padding: 8px 14px;
+        border-radius: 12px;
+        background: rgba(1, 141, 141, 0.16);
+        border: 1px solid rgba(108, 236, 236, 0.25);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cyan);
+      }
+
+      /* Таблица объектов */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th {
+        text-align: left;
+        padding: 10px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+        border-bottom: 1px solid rgba(108, 236, 236, 0.3);
+      }
+
+      td {
+        padding: 11px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--text-soft);
+        vertical-align: top;
+      }
+
+      td strong {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      /* Адаптив для просмотра на узких экранах */
+      @media screen and (max-width: 1160px) {
+        .deck {
+          align-items: stretch;
+          padding: 16px;
+        }
+        .slide {
+          width: 100%;
+          height: auto;
+          min-height: 620px;
+          padding: 28px 24px;
+        }
+        .grid-2,
+        .grid-12,
+        .grid-4,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .col-5,
+        .col-6,
+        .col-7 {
+          grid-column: span 1;
+        }
+        h1 { font-size: 32px; }
+        h2 { font-size: 26px; }
+      }
+
+      /* Полиграфическая печать в PDF (A4 Landscape, 1 слайд = 1 страница) */
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        html,
+        body {
+          background: var(--bg-main) !important;
+        }
+        .toolbar {
+          display: none !important;
+        }
+        .deck {
+          padding: 0 !important;
+          gap: 0 !important;
+        }
+        .slide {
+          width: 297mm !important;
+          height: 210mm !important;
+          border: none !important;
+          border-radius: 0 !important;
+          box-shadow: none !important;
+          page-break-after: always;
+          break-after: page;
+        }
+        .slide:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <strong>Коммерческое предложение ООО «СМК «АКРОТЕК»</strong>
+        <span>· 8 слайдов · Формат A4 Альбомный</span>
+      </div>
+      <div class="toolbar-actions">
+        <a class="btn btn-ghost" href="./">← Вернуться на сайт</a>
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          Сохранить в PDF / Печать
+        </button>
+      </div>
+    </div>
+
+    <main class="deck">
+      <!-- СЛАЙД 1: ОБЛОЖКА -->
+      <section class="slide slide--cover">
+        <img class="cover-bg" src="./img/45955075.jpg" alt="" />
+        <div class="cover-veil"></div>
+        <div class="slide-inner">
+          <div class="slide-head">
+            <img class="slide-logo" style="height: 40px" src="./logo-akrotek.svg" alt="ООО «СМК «АКРОТЕК»" />
+            <span class="pill"><span class="dot"></span>Допуск СРО-С-109-11122009 · Работаем по всей РФ</span>
+          </div>
+
+          <div style="max-width: 820px; margin: auto 0;">
+            <div class="slide-tag" style="margin-bottom: 14px;">Коммерческое предложение · B2B-подряд</div>
+            <h1>
+              Высотные и строительно-монтажные работы <span>любой сложности</span>
+            </h1>
+            <div class="accent-line" style="width: 220px; margin-top: 22px;"></div>
+            <p class="lead" style="margin-top: 22px; max-width: 720px;">
+              Выполняем сложные и нестандартные задачи на действующих заводах, спортивных аренах, мостах и высотных зданиях методом промышленного альпинизма и со спецтехникой. Без остановки производства и громоздких лесов.
+            </p>
+
+            <div class="grid-4" style="margin-top: 34px;">
+              <div class="card-dark" style="padding: 16px 18px;">
+                <div class="stat-value" style="font-size: 26px;">~50</div>
+                <div class="stat-label">Реализованных объектов</div>
+              </div>
+              <div class="card-dark" style="padding: 16px 18px;">
+                <div class="stat-value" style="font-size: 26px;">до 90 млн ₽</div>
+                <div class="stat-label">Лимит по допуску СРО</div>
+              </div>
+              <div class="card-dark" style="padding: 16px 18px;">
+                <div class="stat-value" style="font-size: 26px;">5 млн ₽</div>
+                <div class="stat-label">Страхование ГО</div>
+              </div>
+              <div class="card-dark" style="padding: 16px 18px;">
+                <div class="stat-value" style="font-size: 26px;">УрФО и РФ</div>
+                <div class="stat-label">Выездные бригады</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <strong>ООО «СМК «АКРОТЕК» · ИНН 6685220044 · г. Екатеринбург, ул. Ленина, 50Б, оф. 503</strong>
+            <span>+7 982 014-19-19 · info@akrotek.ru · akrotek.ru</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 2: О КОМПАНИИ И 8 НАПРАВЛЕНИЙ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <img class="slide-logo" src="./logo-akrotek.svg" alt="АКРОТЭК" />
+            <span class="slide-tag">01 / Профиль подрядчика</span>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <h2>Инженерный подход к сложной высоте</h2>
+            <div class="accent-line"></div>
+          </div>
+
+          <div class="grid-12" style="margin: 22px 0; flex: 1;">
+            <div class="col-5" style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="card" style="flex: 1;">
+                <div class="slide-tag" style="margin-bottom: 10px;">Почему заказчики выбирают нас</div>
+                <ul class="list">
+                  <li>Решаем «невыполнимые» задачи там, где невозможно поставить кран или строительные леса.</li>
+                  <li>Работаем на действующих цехах и аренах без остановки технологического цикла.</li>
+                  <li>Снижаем бюджет проекта за счёт канатного доступа и комбинированных схем монтажа.</li>
+                  <li>Сдаём объекты технадзору с комплектом исполнительной документации (КС-2, КС-3, ППР).</li>
+                  <li>Собственный парк высотного, сварочного, бурового и окрасочного оборудования.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-7" style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="card" style="flex: 1;">
+                <div class="slide-tag" style="margin-bottom: 12px;">8 профильных направлений работ</div>
+                <div class="grid-2" style="gap: 12px 22px;">
+                  <div>
+                    <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">01</div>
+                    <div style="font-size: 14px; font-weight: 600; margin-top: 2px;">Монтаж металлоконструкций</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Фермы, балки, эстакады, усиление кровли</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">02</div>
+                    <div style="font-size: 14px; font-weight: 600; margin-top: 2px;">Фасады и сэндвич-панели</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Вентфасады, декоративные и модульные системы</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">03</div>
+                    <div style="font-size: 14px; font-weight: 600; margin-top: 2px;">Сварочные работы на высоте</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Аттестованные сварщики, сложные узлы</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">04</div>
+                    <div style="font-size: 14px; font-weight: 600; margin-top: 2px;">Инженерные системы</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Вентиляция, газоанализаторы, кабельные трассы</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">05</div>
+                    <div style="font-size: 14px; font-weight: 600; margin-top: 2px;">Технологическое оборудование</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Такелаж, перенос, монтаж и пусконаладка</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">06</div>
+                    <div style="font-size: 14px; font-weight: 600; margin-top: 2px;">АКЗ, огнезащита и покраска</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Зачистка, грунтование, защита куполов и МК</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">07</div>
+                    <div style="font-size: 14px; font-weight: 600; margin-top: 2px;">Медиафасады и подсветка</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">LED-экраны, архитектурное освещение мостов</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">08</div>
+                    <div style="font-size: 14px; font-weight: 600; margin-top: 2px;">Сложный демонтаж</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Трубы, газоходы, аварийные конструкции</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <strong>ООО «СМК «АКРОТЕК» · Коммерческое предложение</strong>
+            <span>Слайд 2 / 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 3: ФЛАГМАН 1 — МЕДИАФАСАДЫ И ПОДСВЕТКА -->
+      <section class="slide slide--slate">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <img class="slide-logo" src="./logo-akrotek.svg" alt="АКРОТЭК" />
+            <span class="slide-tag">02 / Флагманское направление</span>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <h2>Медиафасады, фасады и архитектурная подсветка</h2>
+            <div class="accent-line"></div>
+          </div>
+
+          <div class="grid-12" style="margin: 22px 0; flex: 1;">
+            <div class="col-5" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+              <div class="card">
+                <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">УГМК-Арена · г. Екатеринбург · 2022–2024</div>
+                <p style="margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft);">
+                  Монтаж декоративного фасада и медиаэкрана площадью 16 000 м², установка сэндвич-панелей, вентилируемого фасада и внутренних инженерных систем.
+                </p>
+                <div style="margin-top: 10px; font-size: 11.5px; color: var(--text-muted);">
+                  Заказчики: АО «Мобиль», ООО «СТК МТ-Электро», ООО «Алюмстрой», ООО «РНВ-Урал»
+                </div>
+              </div>
+
+              <div class="card">
+                <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">Мост через Волгу · г. Рыбинск · 2025</div>
+                <p style="margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft);">
+                  Высотный монтаж архитектурно-художественной подсветки на пролётных конструкциях действующего мостового перехода без перекрытия движения.
+                </p>
+                <div style="margin-top: 10px; font-size: 11.5px; color: var(--text-muted);">
+                  Заказчик: ООО «СТК М-Электро»
+                </div>
+              </div>
+
+              <div class="metrics-row" style="margin-top: 0;">
+                <span class="metric-chip">16 000 м² медиаэкран</span>
+                <span class="metric-chip">Работа над водой и на высоте</span>
+              </div>
+            </div>
+
+            <div class="col-7" style="display: grid; grid-template-rows: 1.25fr 1fr; gap: 16px;">
+              <div class="photo-box">
+                <img src="./img/46162529.jpg" alt="УГМК-Арена, монтаж медиафасада" />
+                <span class="photo-badge">УГМК-Арена · 16 000 м²</span>
+              </div>
+              <div class="photo-box">
+                <img src="./img/53995855.jpg" alt="Мост через Волгу, архитектурная подсветка" />
+                <span class="photo-badge">Мост через Волгу · Рыбинск, 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <strong>ООО «СМК «АКРОТЕК» · Медиафасады, фасады и подсветка</strong>
+            <span>Слайд 3 / 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 4: ФЛАГМАН 2 — МОНТАЖ МК И СЛОЖНЫЙ ДЕМОНТАЖ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <img class="slide-logo" src="./logo-akrotek.svg" alt="АКРОТЭК" />
+            <span class="slide-tag">03 / Флагманское направление</span>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <h2>Монтаж металлоконструкций, сварка и сложный демонтаж</h2>
+            <div class="accent-line"></div>
+          </div>
+
+          <div class="grid-12" style="margin: 22px 0; flex: 1;">
+            <div class="col-7" style="display: grid; grid-template-rows: 1.15fr 1fr; gap: 16px;">
+              <div class="photo-box">
+                <img src="./img/45602589.webp" alt="РМК-Арена, высотный монтаж" />
+                <span class="photo-badge">РМК-Арена · Челябинск, 2024–2026</span>
+              </div>
+              <div class="photo-box">
+                <img src="./img/45603727.webp" alt="Завод Киберсталь, промышленная реновация" />
+                <span class="photo-badge">Завод «Киберсталь» · Первоуральск, 2024–2025</span>
+              </div>
+            </div>
+
+            <div class="col-5" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+              <div class="card">
+                <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">РМК-Арена · г. Челябинск · 2024–2026</div>
+                <p style="margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft);">
+                  Вентфасад, инженерные системы, подъём и монтаж фермы. Выполнено 3 000 отверстий алмазным бурением в высокоармированном бетоне, израсходовано 650 кг электродов на высотной сварке.
+                </p>
+                <div style="margin-top: 10px; font-size: 11.5px; color: var(--text-muted);">
+                  Заказчики: ООО ГК «А1», АО «Мобиль», ООО «Термоинжениринг»
+                </div>
+              </div>
+
+              <div class="card">
+                <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">Завод «Киберсталь» · Первоуральск · 2024–2025</div>
+                <p style="margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft);">
+                  Реновация действующего производства: демонтаж трубы газохода длиной 400 м, замена инженерных сетей, перенос и пусконаладка станков, монтаж металлоконструкций.
+                </p>
+                <div style="margin-top: 10px; font-size: 11.5px; color: var(--text-muted);">
+                  Заказчик: ООО «Киберсталь»
+                </div>
+              </div>
+
+              <div class="metrics-row" style="margin-top: 0;">
+                <span class="metric-chip">3 000 алмазных отверстий</span>
+                <span class="metric-chip">650 кг электродов</span>
+                <span class="metric-chip">400 м газохода</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <strong>ООО «СМК «АКРОТЕК» · Металлоконструкции, сварка и демонтаж</strong>
+            <span>Слайд 4 / 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 5: ФЛАГМАН 3 — АКЗ, ОГНЕЗАЩИТА И ВНУТРЕННИЙ ВЫСОТНЫЙ МОНТАЖ -->
+      <section class="slide slide--slate">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <img class="slide-logo" src="./logo-akrotek.svg" alt="АКРОТЭК" />
+            <span class="slide-tag">04 / Флагманское направление</span>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <h2>АКЗ, огнезащита, покраска и внутренний высотный монтаж</h2>
+            <div class="accent-line"></div>
+          </div>
+
+          <div class="grid-12" style="margin: 22px 0; flex: 1;">
+            <div class="col-5" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+              <div class="card">
+                <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">Екатеринбургский цирк · 2024</div>
+                <p style="margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft);">
+                  Полный цикл антикоррозийной защиты купола сложной геометрии: механическая зачистка, многоэтапная защита и финишная окраска на высоте.
+                </p>
+                <div style="margin-top: 10px; font-size: 11.5px; color: var(--text-muted);">
+                  Заказчик: ООО «Равелин»
+                </div>
+              </div>
+
+              <div class="card">
+                <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">Конгресс-холл (Екатеринбург-ЭКСПО) · 2019</div>
+                <p style="margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft);">
+                  Высотный внутренний монтаж вентиляции, газоанализаторов, потолочных систем, сценического оборудования и акустических панелей атриума.
+                </p>
+                <div style="margin-top: 10px; font-size: 11.5px; color: var(--text-muted);">
+                  Заказчик: ООО «Феникс»
+                </div>
+              </div>
+
+              <div class="card" style="padding: 16px 20px;">
+                <div style="font-size: 12px; color: var(--cyan); font-weight: 600;">Для промпредприятий и заводов</div>
+                <div style="margin-top: 6px; font-size: 13px; color: var(--text-soft);">
+                  АКЗ металлоконструкций цехов, эстакад, резервуаров и дымовых труб с соблюдением регламентов ОТ/ТБ.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-7" style="display: grid; grid-template-rows: 1.2fr 1fr; gap: 16px;">
+              <div class="photo-box">
+                <img src="./img/45603569.webp" alt="Екатеринбургский цирк, АКЗ и окраска купола" />
+                <span class="photo-badge">Екатеринбургский цирк · АКЗ купола, 2024</span>
+              </div>
+              <div class="photo-box">
+                <img src="./img/45801417.webp" alt="Конгресс-холл Екатеринбург-ЭКСПО" />
+                <span class="photo-badge">Конгресс-холл ЭКСПО · Внутренний высотный монтаж</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <strong>ООО «СМК «АКРОТЕК» · АКЗ, огнезащита и высотный монтаж</strong>
+            <span>Слайд 5 / 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 6: РЕЕСТР КЛЮЧЕВЫХ ОБЪЕКТОВ И ЗАКАЗЧИКОВ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <img class="slide-logo" src="./logo-akrotek.svg" alt="АКРОТЭК" />
+            <span class="slide-tag">05 / Подтверждённый опыт</span>
+          </div>
+
+          <div style="margin-top: 10px;">
+            <h2>Ключевые объекты и заказчики</h2>
+            <div class="accent-line"></div>
+          </div>
+
+          <div class="card" style="margin: 18px 0; padding: 14px 20px; flex: 1;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Объект</th>
+                  <th style="width: 15%;">Город / Годы</th>
+                  <th style="width: 36%;">Выполненные работы</th>
+                  <th style="width: 25%;">Заказчики</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>РМК-Арена</strong></td>
+                  <td>Челябинск · 2024–2026</td>
+                  <td>Вентфасад, инженерия, монтаж фермы, 3 000 алмазных отверстий, 650 кг электродов</td>
+                  <td>ГК «А1», АО «Мобиль», Термоинжениринг</td>
+                </tr>
+                <tr>
+                  <td><strong>УГМК-Арена</strong></td>
+                  <td>Екатеринбург · 2022–2024</td>
+                  <td>Декоративный фасад, медиаэкран 16 000 м², сэндвич-панели, вентфасад, вентиляция</td>
+                  <td>АО «Мобиль», СТК МТ-Электро, Алюмстрой</td>
+                </tr>
+                <tr>
+                  <td><strong>Завод «Киберсталь»</strong></td>
+                  <td>Первоуральск · 2024–2025</td>
+                  <td>Демонтаж газохода 400 м, замена сетей, перенос и ПНР станков, монтаж МК</td>
+                  <td>ООО «Киберсталь»</td>
+                </tr>
+                <tr>
+                  <td><strong>Мост через Волгу</strong></td>
+                  <td>Рыбинск · 2025</td>
+                  <td>Высотный монтаж архитектурно-художественной подсветки моста</td>
+                  <td>ООО «СТК М-Электро»</td>
+                </tr>
+                <tr>
+                  <td><strong>Екатеринбургский цирк</strong></td>
+                  <td>Екатеринбург · 2024</td>
+                  <td>Зачистка, многоэтапная антикоррозийная защита и окраска купола</td>
+                  <td>ООО «Равелин»</td>
+                </tr>
+                <tr>
+                  <td><strong>Уральская Оружейная Палата</strong></td>
+                  <td>Екатеринбург · 2026</td>
+                  <td>Комплексный внутренний высотный монтаж конструкций и систем</td>
+                  <td>АО «Мобиль», Высота Северо-Запад</td>
+                </tr>
+                <tr>
+                  <td><strong>«Революшн Тауэрс»</strong></td>
+                  <td>Екатеринбург · 2025–2026</td>
+                  <td>Высотные фасадные работы на высотном комплексе</td>
+                  <td>АО «Мобиль»</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top: 12px; font-size: 12px; color: var(--text-muted);">
+              Дополнительные площадки (всего ~50 объектов): Завод Rossko (усиление кровли), Центральный офис Сбербанка (подсветка), Арена Челябинск (баффлы), ЖК «Риверсайд», ЖК «Белый парус», ЖК «Первый Академ», ЖК «Веер Парк» и др.
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <strong>ООО «СМК «АКРОТЕК» · Портфолио проектов</strong>
+            <span>Слайд 6 / 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 7: БЕЗОПАСНОСТЬ, СРО И ФОРМАТ СОТРУДНИЧЕСТВА -->
+      <section class="slide slide--slate">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <img class="slide-logo" src="./logo-akrotek.svg" alt="АКРОТЭК" />
+            <span class="slide-tag">06 / Стандарты и гарантии</span>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <h2>Готовность к проверке СБ и работе по договору</h2>
+            <div class="accent-line"></div>
+          </div>
+
+          <div class="grid-3" style="margin: 26px 0 20px; flex: 1;">
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div class="slide-tag">01 · Допуски и финансы</div>
+                <h3 style="margin-top: 10px;">Официальный B2B-подрядчик</h3>
+                <ul class="list" style="margin-top: 16px;">
+                  <li>Действующий допуск <strong>СРО-С-109-11122009</strong> (1-й уровень ответственности, договор до 90 млн ₽).</li>
+                  <li>Страхование гражданской ответственности на <strong>5 000 000 ₽</strong>.</li>
+                  <li>Работаем по безналичному расчёту с закрытием по формам КС-2 и КС-3.</li>
+                  <li>Отсутствуем в РНП, без судебных претензий со стороны заказчиков.</li>
+                </ul>
+              </div>
+              <div style="margin-top: 18px; font-size: 12px; color: var(--cyan);">
+                Открытая проверка в реестре СРО и ФНС
+              </div>
+            </div>
+
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div class="slide-tag">02 · Охрана труда</div>
+                <h3 style="margin-top: 10px;">Безопасность на высоте</h3>
+                <ul class="list" style="margin-top: 16px;">
+                  <li>Аттестованные специалисты по работам на высоте (Приказ Минтруда № 782н).</li>
+                  <li>Разработка ППР и технологических карт до выхода бригады на площадку.</li>
+                  <li>Сертифицированное снаряжение и строгий допуск на режимные предприятия.</li>
+                  <li>Опыт работы в совмещённых графиках действующих заводов и арен.</li>
+                </ul>
+              </div>
+              <div style="margin-top: 18px; font-size: 12px; color: var(--cyan);">
+                Полный комплект ИД для технадзора
+              </div>
+            </div>
+
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div class="slide-tag">03 · Порядок старта</div>
+                <h3 style="margin-top: 10px;">Оперативный расчёт</h3>
+                <ul class="list" style="margin-top: 16px;">
+                  <li><strong>Шаг 1.</strong> Получаем проектную документацию, ТЗ или фото объекта.</li>
+                  <li><strong>Шаг 2.</strong> Бесплатный выезд инженера по УрФО для замеров и оценки узлов.</li>
+                  <li><strong>Шаг 3.</strong> Готовим смету и оптимизируем бюджет за счёт технологии промальпа.</li>
+                  <li><strong>Шаг 4.</strong> Подписание договора, мобилизация бригады и сдача с гарантией.</li>
+                </ul>
+              </div>
+              <div style="margin-top: 18px; font-size: 12px; color: var(--cyan);">
+                Мобилизация по УрФО и всей России
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <strong>ООО «СМК «АКРОТЕК» · Стандарты безопасности и договорная работа</strong>
+            <span>Слайд 7 / 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД 8: КОНТАКТЫ И РЕКВИЗИТЫ -->
+      <section class="slide slide--cover">
+        <img class="cover-bg" src="./img/45954007.jpg" alt="" />
+        <div class="cover-veil"></div>
+        <div class="slide-inner">
+          <div class="slide-head">
+            <img class="slide-logo" style="height: 36px;" src="./logo-akrotek.svg" alt="АКРОТЭК" />
+            <span class="slide-tag">07 / Контакты и реквизиты</span>
+          </div>
+
+          <div class="grid-12" style="margin: auto 0; align-items: center;">
+            <div class="col-7">
+              <h2 style="font-size: 40px;">Готовы рассчитать ваш объект</h2>
+              <div class="accent-line" style="width: 180px;"></div>
+              <p class="lead" style="margin-top: 18px; max-width: 560px;">
+                Направьте рабочую документацию, ТЗ или приглашение на закупку. Подготовим техническое решение и расчёт стоимости в кратчайшие сроки.
+              </p>
+
+              <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                  <div style="font-size: 12px; color: var(--text-muted);">Прямой телефон</div>
+                  <div style="font-size: 30px; font-weight: 500; color: #fff; margin-top: 2px;">+7 982 014-19-19</div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 28px;">
+                  <div>
+                    <div style="font-size: 12px; color: var(--text-muted);">Почта для ТЗ и тендеров</div>
+                    <div style="font-size: 18px; font-weight: 500; color: var(--cyan); margin-top: 2px;">info@akrotek.ru</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--text-muted);">Сайт и портфолио</div>
+                    <div style="font-size: 18px; font-weight: 500; color: #fff; margin-top: 2px;">akrotek.ru</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-5">
+              <div class="card-dark" style="padding: 28px;">
+                <div class="slide-tag" style="margin-bottom: 14px;">Реквизиты организации</div>
+                <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13.5px;">
+                  <div>
+                    <div style="font-size: 11px; color: var(--text-muted);">Юридическое лицо</div>
+                    <div style="font-weight: 600; color: #fff; margin-top: 2px;">ООО «СМК «АКРОТЕК»</div>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div>
+                      <div style="font-size: 11px; color: var(--text-muted);">ИНН</div>
+                      <div style="font-weight: 600; color: #fff; margin-top: 2px;">6685220044</div>
+                    </div>
+                    <div>
+                      <div style="font-size: 11px; color: var(--text-muted);">КПП</div>
+                      <div style="font-weight: 600; color: #fff; margin-top: 2px;">668501001</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size: 11px; color: var(--text-muted);">ОГРН</div>
+                    <div style="font-weight: 600; color: #fff; margin-top: 2px;">1246600029598</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 11px; color: var(--text-muted);">Допуск СРО</div>
+                    <div style="font-weight: 600; color: var(--cyan); margin-top: 2px;">СРО-С-109-11122009</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 11px; color: var(--text-muted);">Офис</div>
+                    <div style="color: var(--text-soft); margin-top: 2px;">620075, г. Екатеринбург, ул. Ленина, 50Б, офис 503</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <strong>ООО «СМК «АКРОТЕК» · ИНН 6685220044 · СРО-С-109-11122009</strong>
+            <span>Слайд 8 / 8</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
